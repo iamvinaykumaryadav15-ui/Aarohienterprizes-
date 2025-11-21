@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAROHI ENTERPRISES | RO Service & Parts - Meerut</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7faff; /* Very light blue background */
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Colors & Gradients --- */
+        .text-aarohi-red { color: #D92323; }
+        .bg-aarohi-blue { background-color: #007AFF; }
+        
+        /* Glossy Blue Button/Element Gradient */
+        .bg-glossy-blue {
+            background: linear-gradient(135deg, #1E90FF 0%, #007AFF 100%);
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        .bg-glossy-blue:hover {
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.6), 0 0 30px rgba(30, 144, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Dark Footer Gradient */
+        .bg-dark-splash {
+            background: linear-gradient(to top, #0A1C3C, #003366);
+            color: #E3F2FD;
+        }
+
+        /* --- Water Wave Dividers (Complex Pseudo-Elements) --- */
+        .wave-separator {
+            position: relative;
+            height: 80px;
+            width: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+        .wave-separator::before, .wave-separator::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-repeat: repeat-x;
+            animation: waveFlow 25s linear infinite;
+        }
+        .wave-separator.top-wave::before {
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23d0e4ff' fill-opacity='1' d='M0,192L48,165.3C96,139,192,85,288,96C384,107,480,181,576,224C672,267,768,277,864,261.3C960,245,1056,203,1152,186.7C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            z-index: 10;
+            opacity: 0.8;
+        }
+        .wave-separator.bottom-wave::before {
+            top: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,192L48,165.3C96,139,192,85,288,96C384,107,480,181,576,224C672,267,768,277,864,261.3C960,245,1056,203,1152,186.7C1248,171,1344,181,1392,186.7L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            z-index: 10;
+        }
+
+        /* Dark Footer Wave Edge */
+        .footer-wave-top {
+            position: relative;
+            z-index: 1;
+        }
+        .footer-wave-top::before {
+            content: '';
+            position: absolute;
+            top: -50px; /* Adjust height of the wave */
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23003366' fill-opacity='1' d='M0,160L48,149.3C96,139,192,117,288,106.7C384,96,480,96,576,122.7C672,149,768,203,864,229.3C960,256,1056,256,1152,229.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center bottom;
+        }
+
+        /* Water Ripple & Flow Animation */
+        @keyframes waveFlow {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        
+        /* Floating Button Ripple Effect */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+        .ripple-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .ripple-btn:hover::after {
+            animation: ripple 1s ease-out;
+        }
+
+        /* Bubble Animation for Why Choose Us */
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.2; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        .bubble-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 20px;
+            height: 20px;
+            background: rgba(30, 144, 255, 0.3);
+            border-radius: 50%;
+            animation: bubble 10s infinite ease-out;
+        }
+        /* Custom delay for bubbles */
+        .bubble:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+        .bubble:nth-child(2) { left: 30%; width: 15px; height: 15px; background: rgba(0, 122, 255, 0.4); animation-duration: 8s; animation-delay: 2s; }
+        .bubble:nth-child(3) { left: 50%; animation-duration: 15s; animation-delay: 4s; }
+        .bubble:nth-child(4) { left: 70%; width: 25px; height: 25px; background: rgba(30, 144, 255, 0.2); animation-duration: 9s; animation-delay: 6s; }
+        .bubble:nth-child(5) { left: 90%; animation-duration: 11s; animation-delay: 8s; }
+
+        /* Filter Rotation Animation on scroll (Conceptual for visual effect) */
+        @keyframes rotateFilter {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .rotating-filter {
+            animation: rotateFilter 8s linear infinite;
+        }
+
+        /* Image Motion/Glow */
+        .motion-image {
+            transition: all 0.5s ease-in-out;
+            box-shadow: 0 0 20px rgba(0, 122, 255, 0.2);
+        }
+        .motion-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(30, 144, 255, 0.4);
+        }
+
+        /* Card Lift-up Hover */
+        .card-lift-up {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-lift-up:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 122, 255, 0.15);
+        }
+
+        /* Mobile Sticky Bar */
+        @media (min-width: 768px) {
+            #mobile-sticky-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP HEADER (STICKY, ALWAYS VISIBLE) -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-lg rounded-b-xl border-b border-blue-100">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Left Side: Branding (Logo removed, space-x-2 removed as it's no longer needed for spacing) -->
+            <div class="flex items-center">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold text-aarohi-red tracking-tight leading-none">AAROHI ENTERPRISES</h1>
+                    <p class="text-xs text-gray-600 font-medium">Owner: Ajay Kohli</p>
+                </div>
+            </div>
+
+            <!-- Center: Navigation Menu (Desktop) -->
+            <nav class="hidden lg:flex space-x-6 xl:space-x-10 text-gray-700 font-semibold">
+                <a href="#home" class="hover:text-aarohi-red transition duration-200 relative group pb-1">Home<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#about" class="hover:text-aarohi-red transition duration-200 relative group pb-1">About Us<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#services" class="hover:text-aarohi-red transition duration-200 relative group pb-1">Our Services<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#products" class="hover:text-aarohi-red transition duration-200 relative group pb-1">RO Products<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#gallery" class="hover:text-aarohi-red transition duration-200 relative group pb-1">Gallery<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#reviews" class="hover:text-aarohi-red transition duration-200 relative group pb-1">Reviews<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+                <a href="#contact" class="hover:text-aarohi-red transition duration-200 relative group pb-1">Contact<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span></a>
+            </nav>
+
+            <!-- Right Side: Contact Numbers -->
+            <div class="hidden md:flex flex-col text-right font-bold text-gray-800">
+                <a href="tel:9359161768" class="text-lg hover:text-aarohi-red transition duration-200">📞 9359161768</a>
+                <a href="tel:8272807792" class="text-md hover:text-aarohi-red transition duration-200">📞 8272807792</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden p-2 text-aarohi-red">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION (FULL SCREEN | HIGHLY VISUAL) -->
+        <section id="home" class="relative overflow-hidden pt-24 md:pt-32 pb-16 min-h-[90vh] flex items-center bg-blue-100/40" style="
+            /* New Hero Background Image */
+            background-image: url('https://merlinro.in/wp-content/uploads/2023/09/Banner-21-Sept-2023-1.png');
+            background-size: cover;
+            background-position: center;
+        ">
+            <!-- Subtle Motion/Bubble Animation Overlay -->
+            <div class="bubble-container opacity-50">
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <!-- Main Text -->
+                <h2 id="hero-heading" class="text-4xl sm:text-6xl md:text-8xl font-extrabold text-aarohi-red opacity-0 transition-opacity duration-1000 transform scale-110" style="filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.4));">
+                    AAROHI ENTERPRISES
+                </h2>
+                <h3 id="hero-subheading" class="text-xl sm:text-2xl md:text-3xl text-white font-semibold mt-4 mb-10 transition-opacity duration-1000 delay-300 opacity-0" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);">
+                    All Kind of RO Service & Parts Available
+                </h3>
+
+                <!-- Foreground Visuals (Image Focus) - Now using requested images -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 mb-16 max-w-5xl mx-auto opacity-0 transition-opacity duration-1000 delay-500">
+                    <!-- Modern RO Machine (Image 1) -->
+                    <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="Modern RO Machine" class="rounded-xl motion-image w-full h-auto object-cover transform translate-y-20 duration-700 ease-out delay-100" onerror="this.onerror=null; this.src='https://placehold.co/200x250/007AFF/FFFFFF?text=Modern+RO+Fallback';">
+                    <!-- RO Repair Technician (Image 2) -->
+                    <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="RO Repair Technician" class="rounded-xl motion-image w-full h-auto object-cover transform translate-y-20 duration-700 ease-out delay-200" onerror="this.onerror=null; this.src='https://placehold.co/200x250/1E90FF/FFFFFF?text=RO+Tech+Fallback';">
+                    <!-- Child Drinking Water (Image 3) -->
+                    <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="Child drinking clean water" class="rounded-xl motion-image w-full h-auto object-cover transform translate-y-20 duration-700 ease-out delay-300" onerror="this.onerror=null; this.src='https://placehold.co/200x250/0056B3/FFFFFF?text=Drinking+Water+Fallback';">
+                    <!-- RO Filters Set (Image 1 repeat) -->
+                    <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="RO Filters Set" class="rounded-xl motion-image w-full h-auto object-cover transform translate-y-20 duration-700 ease-out delay-400" onerror="this.onerror=null; this.src='https://placehold.co/200x250/1976D2/FFFFFF?text=Filters+Set+Fallback';">
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8 opacity-0 transition-opacity duration-1000 delay-700">
+                    <button onclick="window.location.href='tel:9359161768'" class="px-8 py-3 rounded-full font-bold text-white bg-glossy-blue ripple-btn flex items-center space-x-2 shadow-xl">
+                        <i data-lucide="phone" class="w-5 h-5"></i> <span>📞 Call Now</span>
+                    </button>
+                    <button onclick="window.open('https://wa.me/9359161768', '_blank')" class="px-8 py-3 rounded-full font-bold text-white bg-green-500 hover:bg-green-600 transition duration-300 ripple-btn flex items-center space-x-2 shadow-xl">
+                        <i data-lucide="message-square-text" class="w-5 h-5"></i> <span>💬 WhatsApp Us</span>
+                    </button>
+                    <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" class="px-8 py-3 rounded-full font-bold text-white bg-aarohi-red hover:bg-red-700 transition duration-300 ripple-btn flex items-center space-x-2 shadow-xl">
+                        <i data-lucide="truck" class="w-5 h-5"></i> <span>🚚 Book RO Service</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES SECTION (IMAGE-BASED CARDS) -->
+        <div class="wave-separator top-wave"></div>
+        <section id="services" class="py-16 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-aarohi-red">Our Services</h2>
+                <p class="text-lg text-gray-600 mb-12">Comprehensive solutions for clean, pure water every day.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1: RO Installation (Image 2) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="RO Installation" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=Installation+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">RO Installation</h3>
+                        <p class="text-gray-700 mb-4">Professional, timely setup of all domestic and commercial units.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+
+                    <!-- Service Card 2: RO Repair (Same Day!) (Image 3) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="RO Repair" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=Repair+Technician+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">RO Repair (Same Day!)</h3>
+                        <p class="text-gray-700 mb-4">Fast, reliable repair service across Meerut with genuine parts.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+
+                    <!-- Service Card 3: RO Filter Change (Image 1) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="RO Filter Change" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=Filter+Change+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">RO Filter Change</h3>
+                        <p class="text-gray-700 mb-4">Replace old filters with high-quality, genuine membrane and filters.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+
+                    <!-- Service Card 4: AMC (Image 4) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://merlinro.in/wp-content/uploads/2023/09/Banner-21-Sept-2023-1.png" alt="AMC" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=AMC+Contract+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">Annual Maintenance Contract (AMC)</h3>
+                        <p class="text-gray-700 mb-4">Worry-free annual maintenance for peak performance.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+                    
+                    <!-- Service Card 5: Commercial RO Plants (Image 2 repeat) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="Commercial RO Systems" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=Commercial+Plant+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">Commercial RO Plants</h3>
+                        <p class="text-gray-700 mb-4">Installation and servicing for large-scale industrial needs.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+                    
+                    <!-- Service Card 6: Water Quality Testing (Image 3 repeat) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl card-lift-up border-2 border-transparent hover:border-blue-400/50" style="border-image: linear-gradient(45deg, #007AFF, #1E90FF) 1;">
+                        <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="Water Quality Testing" class="rounded-lg mb-4 w-full h-40 object-cover motion-image" onerror="this.onerror=null; this.src='https://placehold.co/600x400/80C8FF/007AFF?text=Water+Test+Fallback';">
+                        <h3 class="text-2xl font-bold text-aarohi-red mb-2">Water Quality Testing</h3>
+                        <p class="text-gray-700 mb-4">Accurate testing to ensure your water is safe and pure.</p>
+                        <button class="w-full py-2 rounded-full font-semibold text-white bg-glossy-blue ripple-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. OUR RO PRODUCTS SECTION (SLIDER + GRID) -->
+        <div class="wave-separator bottom-wave"></div>
+        <section id="products" class="py-16 bg-blue-100/60">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-aarohi-red">Our RO Products</h2>
+                <p class="text-lg text-gray-700 mb-12">Premium RO Purifiers, Components, and Genuine Spares.</p>
+
+                <!-- Product Slider Placeholder (Simulated with a carousel-like grid) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                    <!-- Product Card 1: Domestic RO Purifiers (Image 1) -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg motion-image overflow-hidden relative border border-blue-400">
+                        <div class="absolute inset-0 bg-blue-500/10 opacity-0 hover:opacity-100 transition duration-500 pointer-events-none" style="box-shadow: 0 0 15px rgba(0, 122, 255, 0.5) inset;"></div>
+                        <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="Domestic RO" class="w-full rounded-lg mb-3 motion-image" onerror="this.onerror=null; this.src='https://placehold.co/300x200/B3E5FC/007AFF?text=Domestic+RO+Fallback';">
+                        <h4 class="text-lg font-bold text-gray-800">Domestic RO Purifiers</h4>
+                        <p class="text-sm text-blue-600 font-semibold">5-Year Warranty Model</p>
+                        <button class="mt-3 text-sm px-4 py-1.5 rounded-full bg-glossy-blue text-white">View Details</button>
+                    </div>
+
+                    <!-- Product Card 2: Commercial RO Purifiers (Image 4) -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg motion-image overflow-hidden relative border border-blue-400">
+                        <div class="absolute inset-0 bg-blue-500/10 opacity-0 hover:opacity-100 transition duration-500 pointer-events-none" style="box-shadow: 0 0 15px rgba(0, 122, 255, 0.5) inset;"></div>
+                        <img src="https://merlinro.in/wp-content/uploads/2023/09/Banner-21-Sept-2023-1.png" alt="Commercial RO" class="w-full rounded-lg mb-3 motion-image" onerror="this.onerror=null; this.src='https://placehold.co/300x200/B3E5FC/007AFF?text=Commercial+Unit+Fallback';">
+                        <h4 class="text-lg font-bold text-gray-800">Commercial RO Purifiers</h4>
+                        <p class="text-sm text-blue-600 font-semibold">100 LPH Heavy Duty</p>
+                        <button class="mt-3 text-sm px-4 py-1.5 rounded-full bg-glossy-blue text-white">View Details</button>
+                    </div>
+                    
+                    <!-- Product Card 3: RO Membranes & Filters (Image 2) -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg motion-image overflow-hidden relative border border-blue-400">
+                        <div class="absolute inset-0 bg-blue-500/10 opacity-0 hover:opacity-100 transition duration-500 pointer-events-none" style="box-shadow: 0 0 15px rgba(0, 122, 255, 0.5) inset;"></div>
+                        <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="RO Membranes" class="w-full rounded-lg mb-3 motion-image rotating-filter" onerror="this.onerror=null; this.src='https://placehold.co/300x200/B3E5FC/007AFF?text=Membranes+Fallback';">
+                        <h4 class="text-lg font-bold text-gray-800">RO Membranes & Filters</h4>
+                        <p class="text-sm text-blue-600 font-semibold">TFC 80 GPD Certified</p>
+                        <button class="mt-3 text-sm px-4 py-1.5 rounded-full bg-glossy-blue text-white">View Details</button>
+                    </div>
+
+                    <!-- Product Card 4: High-Pressure RO Pumps (Image 3) -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg motion-image overflow-hidden relative border border-blue-400">
+                        <div class="absolute inset-0 bg-blue-500/10 opacity-0 hover:opacity-100 transition duration-500 pointer-events-none" style="box-shadow: 0 0 15px rgba(0, 122, 255, 0.5) inset;"></div>
+                        <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="RO Pump" class="w-full rounded-lg mb-3 motion-image" onerror="this.onerror=null; this.src='https://placehold.co/300x200/B3E5FC/007AFF?text=RO+Pump+Fallback';">
+                        <h4 class="text-lg font-bold text-gray-800">High-Pressure RO Pumps</h4>
+                        <p class="text-sm text-blue-600 font-semibold">Durable & Silent Motors</p>
+                        <button class="mt-3 text-sm px-4 py-1.5 rounded-full bg-glossy-blue text-white">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Product Comparison Table -->
+                <h3 class="text-3xl font-bold text-gray-800 mt-16 mb-6">Premium Model Comparison</h3>
+                <div class="overflow-x-auto rounded-xl shadow-2xl">
+                    <table class="min-w-full bg-white border border-blue-200">
+                        <thead class="bg-blue-500 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Feature</th>
+                                <th class="py-3 px-4">Model A (Standard)</th>
+                                <th class="py-3 px-4">Model B (Premium)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="border-b hover:bg-blue-50">
+                                <td class="py-3 px-4 text-left font-medium">Purification Stages</td>
+                                <td class="py-3 px-4">7 Stages</td>
+                                <td class="py-3 px-4 font-bold text-blue-600">9 Stages (UV+UF)</td>
+                            </tr>
+                            <tr class="border-b hover:bg-blue-50 bg-blue-50">
+                                <td class="py-3 px-4 text-left font-medium">Filter Lifespan</td>
+                                <td class="py-3 px-4">12 Months</td>
+                                <td class="py-3 px-4 font-bold text-blue-600">18 Months</td>
+                            </tr>
+                            <tr class="border-b hover:bg-blue-50">
+                                <td class="py-3 px-4 text-left font-medium">Warranty</td>
+                                <td class="py-3 px-4">1 Year</td>
+                                <td class="py-3 px-4 font-bold text-blue-600">2 Years (All Parts)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. WHY CHOOSE US SECTION (ICON + IMAGE DESIGN) -->
+        <div class="wave-separator top-wave"></div>
+        <section id="why-choose-us" class="py-16 bg-white relative">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-aarohi-red">Why Choose AAROHI?</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Left: Icons & Points -->
+                    <div class="text-left space-y-6">
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-blue-50 transition duration-300 card-lift-up">
+                            <i data-lucide="zap" class="w-8 h-8 text-blue-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Fast Doorstep Service</h3>
+                                <p class="text-gray-600">We prioritize quick response times to resolve your RO issues immediately.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-blue-50 transition duration-300 card-lift-up">
+                            <i data-lucide="badge-check" class="w-8 h-8 text-blue-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">100% Genuine RO Parts</h3>
+                                <p class="text-gray-600">Only authentic, certified membranes, filters, and components are used.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-blue-50 transition duration-300 card-lift-up">
+                            <i data-lucide="award" class="w-8 h-8 text-blue-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">10+ Years Experience</h3>
+                                <p class="text-gray-600">Decades of expertise ensuring perfect installation and lasting repairs.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-blue-50 transition duration-300 card-lift-up">
+                            <i data-lucide="thumbs-up" class="w-8 h-8 text-blue-600 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Customer Satisfaction Guaranteed</h3>
+                                <p class="text-gray-600">Our job isn't done until you are 100% happy with your clean water supply.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Real Photo (Image 2) -->
+                    <div class="hidden md:block">
+                        <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="Skilled RO Technician" class="rounded-3xl shadow-2xl w-full h-auto motion-image" style="box-shadow: 0 10px 40px rgba(30, 144, 255, 0.4);" onerror="this.onerror=null; this.src='https://placehold.co/800x600/007AFF/FFFFFF?text=Skilled+Technicians+Working+Fallback';">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="wave-separator bottom-wave"></div>
+
+
+        <!-- 6. ADDRESS & LOCATION SECTION -->
+        <section id="location" class="py-16 bg-blue-50 relative overflow-hidden">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-aarohi-red">Our Location</h2>
+                <p class="text-xl font-semibold mb-8 text-gray-700">Find Us Here:</p>
+
+                <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-3xl shadow-2xl border-4 border-blue-300/50">
+                    <p class="text-2xl font-extrabold mb-6 text-blue-800 flex items-center justify-center">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-aarohi-red animate-pulse mr-3"></i>
+                        Guru Nanak Nagar, Near ABC School, Delhi Road, Meerut
+                    </p>
+
+                    <!-- Google Map Embedded Placeholder (iFrame) -->
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 border border-gray-300">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Guru%20Nanak%20Nagar%20Meerut&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/YourMapLink" target="_blank" class="inline-flex items-center px-10 py-3 rounded-full font-bold text-white text-lg bg-glossy-blue ripple-btn">
+                        <i data-lucide="navigation" class="w-5 h-5 mr-2"></i> Navigate Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALLERY SECTION (MOSTLY IMAGES) -->
+        <div class="wave-separator top-wave"></div>
+        <section id="gallery" class="py-16 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-aarohi-red">Our Work Gallery</h2>
+                
+                <!-- Masonry Grid Simulation -->
+                <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                    <!-- Gallery 1 (Image 1) -->
+                    <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="Installation Photo 1" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x600/CCE0FF/007AFF?text=Installation+Photo+1+Fallback';">
+                    <!-- Gallery 2 (Image 2) -->
+                    <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="Before Repair Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x300/D9EEFF/007AFF?text=Before+Repair+Fallback';">
+                    <!-- Gallery 3 (Image 3) -->
+                    <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="Technician Service Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x500/A3D8FF/007AFF?text=Technician+Service+2+Fallback';">
+                    <!-- Gallery 4 (Image 4) -->
+                    <img src="https://merlinro.in/wp-content/uploads/2023/09/Banner-21-Sept-2023-1.png" alt="RO Product Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x450/B5E0FF/007AFF?text=RO+Product+Photo+Fallback';">
+                    <!-- Gallery 5 (Image 1 repeat) -->
+                    <img src="https://assets.gadgets360cdn.com/pricee/assets/category/202006/brand-kent-water-purifiers-1200x628_1591712789.jpg" alt="Happy Customer Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x350/C2E8FF/007AFF?text=Happy+Customer+Fallback';">
+                    <!-- Gallery 6 (Image 2 repeat) -->
+                    <img src="https://aquapro.abudhabi/wp-content/themes/bigbazaar/banner1.jpg" alt="Filter Change Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x650/8CD5FF/007AFF?text=Filter+Change+Fallback';">
+                    <!-- Gallery 7 (Image 3 repeat) -->
+                    <img src="https://enagic.co.in/wp-content/uploads/2020/12/banner2-e1607669462372.jpg" alt="Commercial RO Install" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x400/96DFFF/007AFF?text=Commercial+RO+Fallback';">
+                    <!-- Gallery 8 (Image 4 repeat) -->
+                    <img src="https://merlinro.in/wp-content/uploads/2023/09/Banner-21-Sept-2023-1.png" alt="After Repair Photo" class="rounded-xl shadow-lg motion-image break-inside-avoid" onerror="this.onerror=null; this.src='https://placehold.co/400x550/B8E5FF/007AFF?text=After+Repair+Fallback';">
+                </div>
+                <button class="mt-12 px-8 py-3 rounded-full font-bold text-white bg-glossy-blue ripple-btn">Load More Images</button>
+            </div>
+        </section>
+
+        <!-- 8. REVIEWS & TESTIMONIALS SECTION -->
+        <div class="wave-separator bottom-wave"></div>
+        <section id="reviews" class="py-16 bg-blue-100/60">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-aarohi-red">Customer Reviews</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Testimonial Card 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-blue-400/80 transition duration-500 ease-in-out hover:scale-[1.02] card-lift-up">
+                        <div class="flex justify-center mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="italic text-gray-700 mb-4">"The best RO service in Meerut. The technician was skilled and resolved the pressure issue in 30 minutes. Highly recommend their AMC contract!"</p>
+                        <div class="flex items-center justify-center space-x-3">
+                            <img src="https://placehold.co/50x50/3498DB/FFFFFF?text=J.S" class="w-10 h-10 rounded-full ring-2 ring-blue-500" alt="Customer Photo">
+                            <span class="font-bold text-gray-800">Jatin Sharma</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-blue-400/80 transition duration-500 ease-in-out hover:scale-[1.02] card-lift-up">
+                        <div class="flex justify-center mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="italic text-gray-700 mb-4">"Very professional service! They use genuine filters and didn't try to upsell anything unnecessary. Punctual and affordable."</p>
+                        <div class="flex items-center justify-center space-x-3">
+                            <img src="https://placehold.co/50x50/2ECC71/FFFFFF?text=A.K" class="w-10 h-10 rounded-full ring-2 ring-blue-500" alt="Customer Photo">
+                            <span class="font-bold text-gray-800">Anjali K.</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-blue-400/80 transition duration-500 ease-in-out hover:scale-[1.02] card-lift-up">
+                        <div class="flex justify-center mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star-half" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="italic text-gray-700 mb-4">"I booked for a service late evening and they still managed to send a technician the next morning. Excellent response time and very polite staff."</p>
+                        <div class="flex items-center justify-center space-x-3">
+                            <img src="https://placehold.co/50x50/E74C3C/FFFFFF?text=R.P" class="w-10 h-10 rounded-full ring-2 ring-blue-500" alt="Customer Photo">
+                            <span class="font-bold text-gray-800">Ritesh P.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT FORM SECTION -->
+        <div class="wave-separator top-wave"></div>
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-aarohi-red">Book Your Service Today</h2>
+                
+                <form id="serviceForm" class="max-w-xl mx-auto p-8 rounded-3xl shadow-2xl bg-blue-50/50 border border-blue-200">
+                    <div class="space-y-6 text-left">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Your Full Name">
+                        </div>
+                        <div>
+                            <label for="mobileNumber" class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+                            <input type="tel" id="mobileNumber" name="mobileNumber" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="93591XXXXX">
+                        </div>
+                        <div>
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <input type="text" id="address" name="address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Your Full Address">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Choose Service</label>
+                            <select id="service" name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300 appearance-none bg-white">
+                                <option value="">Select a Service</option>
+                                <option value="Installation">RO Installation</option>
+                                <option value="Repair">RO Repair (Same Day)</option>
+                                <option value="AMC">Annual Maintenance Contract (AMC)</option>
+                                <option value="Filter Change">RO Filter/Membrane Change</option>
+                                <option value="Testing">Water Quality Testing</option>
+                                <option value="Other">Other Query</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Describe your service requirement..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        <button type="submit" class="flex-1 py-3 rounded-full font-bold text-white bg-aarohi-red hover:bg-red-700 transition duration-300 ripple-btn shadow-lg">
+                            <i data-lucide="send" class="w-5 h-5 mr-2 inline"></i> Submit Request
+                        </button>
+                        <button type="button" id="whatsappSubmit" class="flex-1 py-3 rounded-full font-bold text-white bg-green-500 hover:bg-green-600 transition duration-300 ripple-btn shadow-lg">
+                            <i data-lucide="message-square-text" class="w-5 h-5 mr-2 inline"></i> Send on WhatsApp
+                        </button>
+                    </div>
+
+                    <p id="thankYouMessage" class="text-green-600 font-semibold mt-4 hidden">
+                        Thank you! Your request has been received. Redirecting to WhatsApp...
+                    </p>
+                </form>
+            </div>
+        </section>
+        <div class="wave-separator bottom-wave"></div>
+    </main>
+
+    <!-- 12. FOOTER SECTION -->
+    <footer class="bg-dark-splash pt-20 pb-8 relative footer-wave-top overflow-hidden">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <!-- Col 1: Branding -->
+            <div>
+                <h3 class="text-3xl font-extrabold mb-3 text-white">AAROHI ENTERPRISES</h3>
+                <p class="text-sm opacity-80 mb-4">The ultimate solution for all RO service and parts in Meerut.</p>
+                <!-- AE Monogram Logo removed here -->
+                <p class="text-xs mt-4 opacity-60">&copy; 2024 Aarohi Enterprises. All rights reserved.</p>
+            </div>
+
+            <!-- Col 2: Contact -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-blue-300 border-b border-blue-600 pb-2">Contact Us</h4>
+                <p class="mb-2">📞 <a href="tel:9359161768" class="hover:text-white transition">9359161768</a></p>
+                <p class="mb-2">📞 <a href="tel:8272807792" class="hover:text-white transition">8272807792</a></p>
+                <p class="opacity-80 mt-4">Guru Nanak Nagar, Near ABC School, Delhi Road, Meerut</p>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-blue-300 border-b border-blue-600 pb-2">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Our Services</a></li>
+                    <li><a href="#products" class="hover:text-white transition">RO Products</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Social -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-blue-300 border-b border-blue-600 pb-2">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center transition duration-300">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center transition duration-300">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center transition duration-300">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 10. FLOATING BUTTONS (COMPULSORY) -->
+    <!-- Floating WhatsApp (Bottom Left) -->
+    <a href="https://wa.me/9359161768" target="_blank" class="fixed bottom-24 left-4 md:bottom-8 md:left-8 z-50 p-4 bg-green-500 text-white rounded-full shadow-2xl hover:scale-110 transition duration-300 ripple-btn w-16 h-16 flex items-center justify-center group" title="WhatsApp Us">
+        <i data-lucide="message-square-text" class="w-8 h-8 group-hover:animate-bounce"></i>
+    </a>
+    
+    <!-- Floating Call Now (Bottom Right) -->
+    <a href="tel:9359161768" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 p-4 bg-glossy-blue text-white rounded-full shadow-2xl hover:scale-110 transition duration-300 ripple-btn w-16 h-16 flex items-center justify-center group" title="Call Now">
+        <i data-lucide="phone" class="w-8 h-8 group-hover:animate-pulse"></i>
+    </a>
+
+    <!-- 11. STICKY BOTTOM CONTACT BAR (MOBILE ONLY) -->
+    <div id="mobile-sticky-bar" class="fixed bottom-0 left-0 right-0 bg-dark-splash z-50 shadow-2xl flex justify-around p-3 border-t border-blue-700 md:hidden">
+        <a href="tel:9359161768" class="flex flex-col items-center text-white text-xs font-semibold hover:text-aarohi-red transition">
+            <i data-lucide="phone" class="w-5 h-5 mb-1"></i>
+            Call
+        </a>
+        <a href="https://wa.me/9359161768" target="_blank" class="flex flex-col items-center text-white text-xs font-semibold hover:text-green-400 transition">
+            <i data-lucide="message-square-text" class="w-5 h-5 mb-1"></i>
+            WhatsApp
+        </a>
+        <a onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" class="flex flex-col items-center text-white text-xs font-semibold hover:text-blue-400 transition">
+            <i data-lucide="truck" class="w-5 h-5 mb-1"></i>
+            Book Service
+        </a>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // 2. HERO SECTION ANIMATION (Smooth Zoom-in)
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroHeading = document.getElementById('hero-heading');
+            const heroSubheading = document.getElementById('hero-subheading');
+            const heroImages = document.querySelectorAll('#home img');
+            const heroButtons = document.querySelectorAll('#home .flex-wrap');
+
+            // Apply fade-in and scale-out after short delay
+            setTimeout(() => {
+                if(heroHeading) {
+                    heroHeading.classList.remove('opacity-0', 'scale-110');
+                    heroHeading.classList.add('opacity-100', 'scale-100');
+                }
+                if(heroSubheading) heroSubheading.classList.remove('opacity-0');
+                if(heroButtons[0]) heroButtons[0].classList.remove('opacity-0');
+
+                heroImages.forEach(img => {
+                    img.classList.remove('opacity-0', 'translate-y-20');
+                    img.classList.add('opacity-100', 'translate-y-0');
+                });
+            }, 50);
+        });
+
+        // 9. CONTACT FORM LOGIC (WhatsApp Redirection)
+        document.getElementById('whatsappSubmit').addEventListener('click', (e) => {
+            e.preventDefault();
+            const form = document.getElementById('serviceForm');
+            const formData = new FormData(form);
+
+            const name = formData.get('fullName');
+            const mobile = formData.get('mobileNumber');
+            const service = formData.get('service');
+            const address = formData.get('address');
+            const message = formData.get('message');
+            
+            const whatsappNumber = '9359161768'; // Owner's WhatsApp number
+
+            // Construct the message
+            let textMessage = `*New Service Request (AAROHI ENTERPRISES)*\n\n`;
+            textMessage += `👤 *Name:* ${name || 'N/A'}\n`;
+            textMessage += `📞 *Mobile:* ${mobile || 'N/A'}\n`;
+            textMessage += `📍 *Address:* ${address || 'N/A'}\n`;
+            textMessage += `🛠️ *Service:* ${service || 'General Inquiry'}\n`;
+            textMessage += `📝 *Message:* ${message || 'No specific message provided.'}`;
+
+            const encodedMessage = encodeURIComponent(textMessage);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            document.getElementById('thankYouMessage').classList.remove('hidden');
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
